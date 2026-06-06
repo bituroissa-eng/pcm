@@ -12,6 +12,11 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+Route::get('/run-migrations-secure', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+    return "Migrations completed: <br><pre>" . \Illuminate\Support\Facades\Artisan::output() . "</pre>";
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
