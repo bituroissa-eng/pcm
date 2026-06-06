@@ -29,9 +29,29 @@ require $projectRoot . '/vendor/autoload.php';
 $app = require_once $projectRoot . '/bootstrap/app.php';
 
 // Handle the incoming request
-$kernel = $app->make('Illuminate\Contracts\Http\Kernel');
-$response = $kernel->handle(
-    $request = Request::capture()
-);
-$response->send();
-$kernel->terminate($request, $response);
+try {
+    $kernel = $app->make('Illuminate\Contracts\Http\Kernel');
+    $response = $kernel->handle(
+        $request = Request::capture()
+    );
+    
+    // Set headers for Vercel serverless environment
+    http_response_code($response->getStatusCode());
+    foreach ($response->headers as $name => $values) {
+        foreach ($values as $value) {
+            header($name . ': ' . $value, false);
+        }
+    }
+    
+    // Output response content
+    echo $response->getContent();
+    
+    // Terminate kernel
+    $kernel->terminate($request, $response);
+} catch (Throwable $e) {
+    http_response_code(500);
+    header('Content-Type: text/plain');
+    echo "Error: " . $e->getMessage() . "\n";
+    echo $e->getFile() . ":" . $e->getLine() . "\n";
+    echo $e->getTraceAsString();
+}
