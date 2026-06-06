@@ -29,4 +29,9 @@ require $projectRoot . '/vendor/autoload.php';
 $app = require_once $projectRoot . '/bootstrap/app.php';
 
 // Handle the incoming request
-$app->handleRequest(Request::capture());
+$kernel = $app->make('Illuminate\Contracts\Http\Kernel');
+$response = $kernel->handle(
+    $request = Request::capture()
+);
+$response->send();
+$kernel->terminate($request, $response);
