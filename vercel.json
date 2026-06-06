@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "npm install && npm run build && composer install --no-dev --optimize-autoloader --no-interaction",
+  "buildCommand": "npm install && npm run build && composer install --no-dev --optimize-autoloader --no-interaction && php artisan migrate --force",
   "builds": [
     { "src": "api/index.php", "use": "vercel-php@0.7.2" }
   ],
