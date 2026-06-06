@@ -1,6 +1,7 @@
 {
   "version": 2,
   "framework": null,
+  "outputDirectory": ".",
   "buildCommand": "echo 'Build skipped since vendor is committed'",
   "functions": {
     "api/index.php": {
