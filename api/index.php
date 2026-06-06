@@ -7,6 +7,8 @@
  * and Laravel's HTTP kernel.
  */
 
+use Illuminate\Http\Request;
+
 define('LARAVEL_START', microtime(true));
 
 // Fix the working directory — Vercel runs from /var/task (project root)
@@ -27,5 +29,4 @@ require $projectRoot . '/vendor/autoload.php';
 $app = require_once $projectRoot . '/bootstrap/app.php';
 
 // Handle the incoming request
-use Illuminate\Http\Request;
 $app->handleRequest(Request::capture());
