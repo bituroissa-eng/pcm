@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "npm install && npm run build && composer install --no-dev --optimize-autoloader --no-interaction",
+  "buildCommand": "npm install && npm run build && composer install --no-dev --optimize-autoloader --no-interaction && php artisan key:generate --force && php artisan migrate --force 2>&1 || true && php artisan config:cache",
   "builds": [
     { "src": "api/index.php", "use": "vercel-php@0.7.2" }
   ],
@@ -36,12 +36,16 @@
     }
   ],
   "env": {
+    "APP_NAME": "PCM",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "LOG_CHANNEL": "stderr",
     "LOG_LEVEL": "error",
     "SESSION_DRIVER": "cookie",
     "CACHE_STORE": "array",
-    "QUEUE_CONNECTION": "sync"
+    "QUEUE_CONNECTION": "sync",
+    "DB_CONNECTION": "sqlite",
+    "BROADCAST_CONNECTION": "log",
+    "FILESYSTEM_DISK": "local"
   }
 }

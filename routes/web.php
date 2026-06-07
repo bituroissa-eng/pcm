@@ -12,6 +12,15 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Health check endpoint for monitoring
+Route::get('/health', function () {
+    return response()->json(['status' => 'ok', 'timestamp' => now()]);
+});
+
+Route::get('/api/health', function () {
+    return response()->json(['status' => 'ok', 'timestamp' => now()]);
+});
+
 Route::get('/run-migrations-secure', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
     return "Migrations completed: <br><pre>" . \Illuminate\Support\Facades\Artisan::output() . "</pre>";

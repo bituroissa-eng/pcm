@@ -1,0 +1,11 @@
+/vendor
+.git
+/tests
+.env
+.env.backup
+phpunit.xml
+/node_modules
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/testing
+/storage/framework/views
